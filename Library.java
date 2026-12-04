@@ -169,14 +169,24 @@ public class Library {
                     System.out.println("Error: " + e.getMessage());
                 }
             } else if (line.startsWith("checkout")) {
-                // TODO: Implement this case.
                 // The format of the line is
                 // checkout isbn
                 // e.g. checkout ISBN-1234
                 // NOTE: If the book doesnt exist in the library, then the code should print an
                 // error.
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) {
+                    System.out.println("Usage: checkout <isbn>");
+                    continue;
+                }
+                try {
+                    library.checkout(parts[1]);
+                    System.out.println("Check out " + parts[1]);
+                } catch (Exception e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
             } else if (line.startsWith("findByTitleAndAuthor")) {
-                // TODO: Implement this case.
+
                 // The format of the line is
                 // findByTitleAndAuthor <title> <author>
                 // e.g. findByTitleAndAuthor Star_Trek Gene_Roddenberry
@@ -184,29 +194,72 @@ public class Library {
                 // error.
                 // If the book exists in the library, this code should print the ISBN, number of
                 // copies in the library, and the number of copies availabvle
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 3) {
+                    System.out.println("Usage: findByTitleAndAuthor <title> <author>");
+                    continue;
+                }
+                try {
+                    Book b = library.findByTitleAndAuthor(parts[1], parts[2]);
+                    System.out.println("ISBN: " + b.getIsbn() + ", copies: " + b.getNumberOfCopies()
+                            + ", available: " + b.getAvailableCopies());
+                } catch (Exception e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
             } else if (line.startsWith("return")) {
-                // TODO: Implement this case.
                 // Format of the line is
                 // return <isbn>
                 // e.g. return ISBN-1234
                 // NOTE: If the book was never checked out, this code should print an error.
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) {
+                    System.out.println("Usage: return <isbn>");
+                    continue;
+                }
+                try {
+                    library.returnBook(parts[1]);
+                    System.out.println("Return " + parts[1]);
+                } catch (Exception e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
             } else if (line.startsWith("list")) {
-                // TODO: Implement this case.
                 // Format of the line is
                 // list <isnb>
                 // e.g. list ISBN-1234
                 // NOTE: This code should print out the number of copies in the library and the
                 // number of copies available.
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) {
+                    System.out.println("Usage: list <isbn>");
+                    continue;
+                }
+                try {
+                    Book b = library.findByISBN(parts[1]);
+                    System.out.println("Copies: " + b.getNumberOfCopies()
+                            + ", available: " + b.getAvailableCopies());
+                } catch (Exception e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
             } else if (line.startsWith("save")) {
-                // TODO: Implement this case.
                 // Format of the line is
                 // save <filename>
                 // e.g. save LbraryFile.dat
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) {
+                    System.out.println("Usage: save <filename>");
+                    continue;
+                }
+                library.save(parts[1]);
             } else if (line.startsWith("load")) {
-                // TODO: Implement this case.
                 // Format of the line is:
                 // load <filename>
                 // e.g. load LibraryFile.dat
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length != 2) {
+                    System.out.println("Usage: load <filename>");
+                    continue;
+                }
+                library.load(parts[1]);
             } else if (line.startsWith("exit")) {
                 break;
             }
