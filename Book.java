@@ -17,8 +17,12 @@ public class Book {
 
     /**
      * Constructor. Most properties (except number of copies are read only)
+     * @throws IllegalArgumentException if the number of copies is negative.
      */
     public Book(String title, String author, String isbn, int publicationYear, int numberOfCopies) {
+        if (numberOfCopies < 0) {
+            throw new IllegalArgumentException("Number of copies cannot be negative");
+        }
         this.title = title;
         this.author = author;
         this.isbn = isbn;
@@ -78,8 +82,12 @@ public class Book {
 
     /**
      * Adds the given mumber of copies of this book to the library.
+     * @throws IllegalArgumentException if the number is negative or the total would be too large.
      */
     public void addCopies(int numCopiesToAdd) {
+        if (numCopiesToAdd < 0 || numCopiesToAdd > Integer.MAX_VALUE - numberOfCopies) {
+            throw new IllegalArgumentException("Invalid number of copies to add: " + numCopiesToAdd);
+        }
         numberOfCopies += numCopiesToAdd;
         availableCopies += numCopiesToAdd;
     }
