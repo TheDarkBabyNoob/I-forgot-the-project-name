@@ -49,18 +49,20 @@ public class Library {
     /**
      * Checks out the given book from the library. Throw the appropriate
      * exception if book doesnt exist or there are no more copies available.
+     * Big-O: O(1) average
      */
     public void checkout(String isbn) {
-        // TODO: Implement this method.
-        throw new UnsupportedOperationException("not implemented");
+        Book book = findByISBN(isbn);
+        book.checkout();
     }
 
     /**
      * Returns a book to the library
+     * Big-O: O(1) average
      */
-    public void returnBook(String isnb) {
-        // TODO: Implement this method.
-        throw new UnsupportedOperationException("not implemented");
+    public void returnBook(String isbn) {
+        Book book = findByISBN(isbn);
+        book.checkin();
     }
 
     /**
