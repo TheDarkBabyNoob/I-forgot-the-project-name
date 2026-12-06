@@ -5,15 +5,15 @@ import java.util.Objects;
  * @author Balaji Srinivasan
  */
 public class Book {
-    private final String title;
-    private final String author;
-    private final String isbn;
-    private final int publicationYear;
+    String title;
+    String author;
+    String isbn;
+    int publicationYear;
     // number of copies in the library
     // NOTE: This is not the number of copies available in the library
-    private int numberOfCopies;
+    int numberOfCopies;
     // number of copies that are not checked out
-    private int availableCopies;
+    int availableCopies;
 
     /**
      * Constructor. Most properties (except number of copies are read only)
