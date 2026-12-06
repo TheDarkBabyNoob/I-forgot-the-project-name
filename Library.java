@@ -40,9 +40,13 @@ public class Library {
      * Assumption: an ISBN belongs to only one book.
      * Big-O: O(1) average
      *
-     * @throws IllegalArgumentException if the ISBN is used by a different book.
+     * @throws IllegalArgumentException if the ISBN is used by a different book or the book is null.
      */
     public void addBook(Book book) {
+        if (book == null) {
+            throw new IllegalArgumentException("Book cannot be null");
+        }
+
         Book existing = books.get(book.getIsbn());
         if (existing == null) {
             books.put(book.getIsbn(), book);
@@ -77,6 +81,8 @@ public class Library {
      * Checks out the given book from the library. Throw the appropriate
      * exception if book doesnt exist or there are no more copies available.
      * Big-O: O(1) average
+     * 
+     * @throws NoSuchElementException if no book matches the ISBN
      */
     public void checkout(String isbn) {
         Book book = findByISBN(isbn);
@@ -84,8 +90,10 @@ public class Library {
     }
 
     /**
-     * Returns a book to the library
+     * Returns a book to the library through its ISBN.
      * Big-O: O(1) average
+     * 
+     * @throws NoSuchElementException if no book matches the ISBN
      */
     public void returnBook(String isbn) {
         Book book = findByISBN(isbn);
@@ -159,6 +167,7 @@ public class Library {
     /**
      * Saves the contents of this library to the given file.
      * Big-O: O(n), where n is the number of books
+     * 
      */
     public void save(String filename) {
         List<String> rows = new ArrayList<>();
@@ -396,5 +405,6 @@ public class Library {
                         + "findByAuthor, findByTitleAndAuthor, save, load, exit");
             }
         }
+        scanner.close();
     }
 }

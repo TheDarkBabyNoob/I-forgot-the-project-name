@@ -5,15 +5,15 @@ import java.util.Objects;
  * @author Balaji Srinivasan
  */
 public class Book {
-    String title;
-    String author;
-    String isbn;
-    int publicationYear;
+    private final String title;
+    private final String author;
+    private final String isbn;
+    private final int publicationYear;
     // number of copies in the library
     // NOTE: This is not the number of copies available in the library
-    int numberOfCopies;
+    private int numberOfCopies;
     // number of copies that are not checked out
-    int availableCopies;
+    private int availableCopies;
 
     /**
      * Constructor. Most properties (except number of copies are read only)
@@ -75,8 +75,13 @@ public class Book {
 
     /**
      * Sets the number of available copies. Just used for testing.
+     * 
+     * @throws IllegalArgumentException if the number is invalid, less than 0 or greater than the total number of copies.
      */
     public void setAvailableCopies(int numCopies) {
+        if (numCopies < 0 || numCopies > numberOfCopies) {
+            throw new IllegalArgumentException("Invalid number of available copies: " + numCopies);
+        }
         availableCopies = numCopies;
     }
 
@@ -94,22 +99,22 @@ public class Book {
 
     /** 
      * Checks out a book (decrements number of copies available in the library)
-     * @throws RuntimeException if no copies are available to check out.
+     * @throws IllegalStateException if no copies are available to check out.
      */
     public void checkout() {
         if (availableCopies <= 0) {
-            throw new RuntimeException("No copies available");
+            throw new IllegalStateException("No copies available");
         }
         availableCopies--;
     } 
 
     /** 
      * Checks in a book into the library.
-     * @throws RuntimeException if no copies have been checked out.
+     * @throws IllegalStateException if no copies have been checked out.
      */
     public void checkin() {
         if (availableCopies >= numberOfCopies) {
-            throw new RuntimeException("No copies have been checked out");
+            throw new IllegalStateException("No copies have been checked out");
         }
         availableCopies++;
     }
